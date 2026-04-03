@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    #box{
+        height: 300px;
+        width: 300px;
+        border: 2px solid black;
+        background-color: #1be3d2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    body{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: #80e477;
+    }
+    button{
+        border: 2px solid blue;
+        background-color: wheat;
+    }
+</style>
+<body>
+    <h1>Counter</h1>
+    <div id="box">
+        <h2 id="para">0</h2>
+        <div>
+        <button id="add">Plus</button>
+        <button id="sub">Minus</button>
+        <button id="reset">Reset</button>
+        </div>
+        </div>
+    <script>
+        let count = 0;
+        let counter = (num) =>{
+            if(num.target.id === "add"){
+                count++;
+            }
+            else if(num.target.id === "sub"){
+                count--;
+            }
+            else if(num.target.id === "reset"){
+                count = 0; 
+            }
+            document.getElementById("para").innerText = count;
+        }
+        document.getElementById("add").addEventListener("click",counter);
+        document.getElementById("sub").addEventListener("click",counter);
+        document.getElementById("reset").addEventListener("click",counter);
+    </script>
+</body>
+
+</html>
